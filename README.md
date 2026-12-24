@@ -29,8 +29,6 @@ Public **Olist Brazilian E-Commerce** dataset (Kaggle): about 100K orders from 2
 | reviews | 99,222 loaded | Customer satisfaction (return-risk proxy) |
 | order_payments, customers | | Loaded and checked, not joined into the profit table |
 
-Raw Olist files are not included. Download them from Kaggle: "Brazilian E-Commerce Public Dataset by Olist".
-
 **Important: what is real data and what is assumed**
 
 | Real (from the dataset) | Modeled (my assumptions) |
@@ -93,12 +91,12 @@ Olist has no returns table, so **low review scores (1 to 2 stars) are used as a 
 |---|---|---|---|
 | computers_accessories | 888,725 | -5,464 | -0.6% |
 | telephony | 309,860 | -8,559 | -2.9% |
-| electronics | about 150K | about -8,440 | about -5.7% (the lowest of the larger categories) |
+| electronics | 155,044 | -8,444 | -5.7% (the lowest of the larger categories) |
 | watches_gifts | 1,166,177 | 399,351 | 35.7% |
 | health_beauty | 1,233,132 | 397,036 | 33.3% |
 | bed_bath_table | 1,023,435 | 129,301 | 13.4% (high revenue, thin margin) |
 
-fixed_telephony also loses about R$4,740. Five categories are loss-making in total: telephony, electronics, computers_accessories, fixed_telephony and, only marginally (about R$10), home_comfort_2.
+fixed_telephony also loses about R$4,740. Four categories with real sales volume (telephony, electronics, computers_accessories, fixed_telephony) lose money. A fifth, home_comfort_2, loses only R$13 on 30 items.
 
 **Seller leaks.** Among 462 sellers with 50 or more items sold, **54 (about 12%) lose money**. They differ from profitable sellers in a clear way:
 
@@ -153,7 +151,9 @@ The freight column comes straight from the data. The margin column depends on th
 | **Leak Finder** | Scatter of revenue vs true margin by category, the 15 least profitable sellers, and margin vs freight by item price |
 | **Margin Waterfall** | Gross revenue down to true profit, with a COGS what-if slider |
 
-[View the full dashboard (PDF)](profit_leak_dashboard.pdf)
+![Overview](docs/page1_overview.png)
+![Leak Finder](docs/page2_leak_finder.png)
+![Margin Waterfall](docs/page3_waterfall.png)
 
 ## 9. Validation
 
@@ -169,6 +169,21 @@ The freight column comes straight from the data. The margin column depends on th
 - Low review score is only a proxy for returns.
 - Data covers 2016 to 2018 in one country; 2016 volume is very small.
 - Category COGS levels are illustrative and drive the category results, so the category ranking should be treated as a scenario, not a measurement.
+
+## 11. Repository structure
+
+```
+profit-leak-project/
+  README.md
+  sql/profit_leak_project.sql
+  cleaned_data/profit_final.csv
+  dashboard/profit_leak_dashboard.pbix
+  docs/data_quality_log.txt
+  docs/page1_overview.png, page2_leak_finder.png, page3_waterfall.png
+  docs/profit_leak_dashboard.pdf
+```
+
+Raw Olist files are not included. Download them from Kaggle: "Brazilian E-Commerce Public Dataset by Olist".
 
 ---
 **Author:** Ayush Mishra | mishrajayush@gmail.com
